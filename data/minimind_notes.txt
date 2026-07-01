@@ -1,0 +1,66 @@
+MiniMind AI Knowledge Notes
+
+Artificial Intelligence (AI) is a broad field of computer science
+focused on creating systems that can perform tasks that typically
+require human intelligence. These tasks include reasoning, learning,
+perception, language understanding, and decision-making. Over the past
+decade, AI has rapidly advanced due to improvements in computational
+power, availability of large datasets, and breakthroughs in deep
+learning.
+
+Machine Learning (ML) is a core subset of AI. Instead of explicitly
+programming rules, machine learning systems learn patterns directly from
+data. There are three major types of machine learning: supervised
+learning, unsupervised learning, and reinforcement learning. Supervised
+learning uses labeled data, unsupervised learning finds hidden patterns
+in unlabeled data, and reinforcement learning learns through
+reward-based interaction with an environment.
+
+Neural networks are the backbone of modern AI systems. Inspired by the
+human brain, they consist of layers of interconnected nodes (neurons).
+Each neuron applies a weighted transformation followed by a non-linear
+activation function. Deep neural networks, which contain many hidden
+layers, are especially powerful for tasks such as computer vision,
+natural language processing, and speech recognition.
+
+Backpropagation is the fundamental algorithm used to train neural
+networks. During training, the model makes predictions and calculates
+the error between the predicted output and the true output.
+Backpropagation then computes gradients of this error with respect to
+the model weights using the chain rule of calculus. These gradients are
+used by optimization algorithms such as gradient descent to update the
+weights and improve model performance.
+
+Deep learning refers to machine learning techniques that use very large
+neural networks with many layers. Deep learning models have achieved
+state-of-the-art performance in image recognition, language modeling,
+recommendation systems, and many other domains. However, they typically
+require large amounts of labeled data and significant computational
+resources.
+
+Retrieval-Augmented Generation (RAG) is a modern AI architecture that
+combines information retrieval with language generation. In a RAG
+system, relevant documents are first retrieved from a vector database
+based on semantic similarity. These retrieved chunks are then injected
+into the prompt of a large language model (LLM), which generates a
+grounded and context-aware answer. RAG significantly reduces
+hallucinations compared to using an LLM alone.
+
+Vector databases such as ChromaDB, FAISS, and Pinecone are commonly used
+in RAG pipelines. They store embedding vectors and allow efficient
+nearest-neighbor search in high-dimensional space. The quality of
+retrieval depends heavily on chunking strategy, embedding quality, and
+proper text preprocessing.
+
+Prompt engineering is another critical component of RAG systems. A
+well-designed prompt instructs the LLM to rely only on provided context,
+cite sources when possible, and avoid hallucinating missing information.
+Strong prompts can dramatically improve answer reliability and user
+trust.
+
+Evaluation is the final but often overlooked step in building AI
+systems. Engineers must verify whether the retrieved chunks are
+relevant, whether the model is grounded in the context, and whether
+hallucinations occur. Building a small test set of questions and
+expected answers is considered best practice when developing
+production-ready RAG applications.

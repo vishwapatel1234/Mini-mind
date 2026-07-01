@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Databases / local storage
+data/chroma_db/
+data/test_chroma_db/
+*.db
+*.sqlite3
+
+# Environment files
+.env
+.env.local
+.env.*
+
+# Logs
+*.log
+
+# OS generated/temporary files
+.DS_Store
+Thumbs.db

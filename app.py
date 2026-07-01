@@ -507,3 +507,55 @@ if prompt := st.chat_input("Ask MiniMind anything..."):
     
     # 3. Store the AI's response in history
     st.session_state.messages.append({"role": "assistant", "content": final_formatted_response})
+
+# ==============================================================================
+# MINIMIND SYSTEM DETAILS & ARCHITECTURE
+# ==============================================================================
+# MiniMind is a hybrid RAG (Retrieval-Augmented Generation) + ReAct Agent system.
+# It intelligently routes user queries between local document context (RAG) and
+# external/autonomous tools (Calculator, Calendar, Wikipedia) based on semantic confidence.
+#
+# ── CORE ARCHITECTURE & PIPELINE PHASES ───────────────────────────────────────
+# 1. DOCUMENT INGESTION & PARSING (src/document_parser.py, src/pdf_parser.py, etc.)
+#    - Supports parsing of PDF, DOCX, and TXT files from the 'data/' directory.
+#
+# 2. TEXT NORMALIZATION (src/text_normalizer.py)
+#    - Standardizes case, cleans whitespaces, strips junk characters, and normalizes formatting.
+#
+# 3. SEMANTIC TOKEN-BASED CHUNKING (src/chunker.py)
+#    - Implements a Semantic Sliding Window chunking algorithm based on tiktoken token counts.
+#
+# 4. SEMANTIC EMBEDDINGS (src/embedder.py)
+#    - Generates vector representations of document chunks using sentence-transformers (all-MiniLM-L6-v2).
+#
+# 5. VECTOR STORAGE & RETRIEVAL (src/vector_db.py, src/retriever.py)
+#    - Indexes embeddings in a ChromaDB collection and performs cosine similarity queries.
+#
+# 6. QUERY REWRITING (src/query_rewriter.py)
+#    - Resolves conversational coreferences and mathematically optimizes search strings via LLM.
+#
+# 7. LLM ENGINE WITH KEY ROTATION (src/llm_generator.py)
+#    - Interacts with Google Gemini (2.5 Flash / 1.5 Flash Fallback) using rotating API keys.
+#
+# 8. NEURAL ROUTING (src/router.py)
+#    - Calculates confidence threshold over RAG search results to route requests to RAG or Agent.
+#
+# 9. REACT AGENT & TOOLS (src/agent.py, src/tools.py)
+#    - Executes action steps (Thought -> Action -> Observation -> Thought -> Final Answer).
+#    - Equipped with Calculator, Calendar (current time), and Wikipedia APIs.
+#
+# 10. STUDY NOTES GENERATION (src/notes_generator.py)
+#     - Summarizes all indexed documents in parallel into structured markdown study notes.
+#
+# ── ENVIRONMENT CONFIGURATION ─────────────────────────────────────────────────
+# The application reads Gemini API Keys from:
+# - GEMINI_API_KEY: Single fallback key.
+# - GEMINI_API_KEYS: A comma-separated list of keys for automatic rate limit rotation.
+#
+# ── HOW TO RUN MINIMIND ────────────────────────────────────────────────────────
+# - Command Line Interface (CLI):
+#   python main.py
+# - Streamlit Web Dashboard:
+#   streamlit run app.py
+# ==============================================================================
+
